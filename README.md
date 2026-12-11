@@ -17,6 +17,12 @@ Claude --(MCP)--> autentique-mcp --+--> Gotenberg   (HTML -> PDF A4 do contrato;
                                    +--> Autentique (GraphQL, Bearer, upload multipart)
 ```
 
+## Por que eu fiz este MCP
+
+| Problema | Solução |
+|---|---|
+| Enviar contrato para assinatura, acompanhar quem já assinou e baixar o documento assinado era tudo manual. | Envio em duas etapas, começando no sandbox, com teto diário de envios reais. |
+
 ## Regras embutidas
 
 - **Envio sempre em duas etapas.** `enviar_contrato`, `enviar_pdf`, `reenviar_link` e `preparar_cancelamento` só **preparam**: devolvem prévia e código `EP-XXXXX`. A ação acontece apenas em `confirmar_envio(codigo)`, depois do OK explícito do usuário.
