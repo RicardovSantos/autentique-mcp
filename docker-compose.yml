@@ -1,0 +1,14 @@
+services:
+  autentique-mcp:
+    build: .
+    env_file: .env          # copie .env.example para .env e preencha
+    ports:
+      - "127.0.0.1:8000:8000"   # só local; para expor, use proxy reverso com HTTPS
+    volumes:
+      - dados:/data         # guarda os envios pendentes e o log
+    restart: unless-stopped
+volumes:
+  dados:
+# Gotenberg (opcional, só para enviar_contrato): descomente e aponte GOTENBERG_URL para http://gotenberg:3000
+#  gotenberg:
+#    image: gotenberg/gotenberg:8
